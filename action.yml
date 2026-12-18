@@ -1,0 +1,23 @@
+name: WillItShip
+description: Audit a repository for fresh-clone, env, Docker and CI ship-readiness problems.
+author: Rehan
+inputs:
+  path:
+    description: Project directory to audit
+    required: false
+    default: .
+  fail-on:
+    description: "Fail on: error, warning or never"
+    required: false
+    default: error
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - shell: bash
+      run: node "${{ github.action_path }}/bin/willitship.js" "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}"
+branding:
+  icon: check-circle
+  color: green
